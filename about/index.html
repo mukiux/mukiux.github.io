@@ -91,6 +91,12 @@
   .tags span { padding-left: 20px; }
   .tags small { display: block; font-weight: 400; font-size: 12px; opacity: .8; }
 
+  .quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  blockquote { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; color: var(--ink); }
+  blockquote p { margin: 0 0 12px; font-size: 16px; line-height: 1.55; }
+  blockquote footer { margin: 0; padding: 0; font-size: 14px; color: var(--muted); display: block; }
+  blockquote footer b { color: var(--ink); font-weight: 600; }
+  .quotes-note { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
   .two h2 { margin-bottom: 14px; }
   .two p { margin: 0 0 10px; }
@@ -113,7 +119,7 @@
     .portrait { justify-self: start; width: 160px; order: -1; }
     .portrait .mono { font-size: 56px; }
     .portrait .tagline { left: auto; right: -10px; bottom: -10px; }
-    .work, .two { grid-template-columns: 1fr; }
+    .work, .two, .quotes { grid-template-columns: 1fr; }
     .contact { grid-template-columns: 1fr 1fr; }
     .track .year:not(:nth-child(4n+1)) { display: none; }
   }
@@ -195,10 +201,25 @@
       <span>Azure Fundamentals <small>Microsoft Certified</small></span>
       <span>AWS <small>Amazon Web Services certified</small></span>
       <span>Splunk <small>Security analytics and SIEM</small></span>
-      <span>BSc Applied Mathematics <small>University of Nairobi, 2016</small></span>
+      <span>BSc Applied Mathematics <small>University of Nairobi, 2016: SQL, R, MATLAB, SPSS</small></span>
       <span>Code in Place <small>Stanford University, 2023</small></span>
       <span>Software Engineering <small>ALX Academy, 2024</small></span>
     </div>
+  </section>
+
+  <section>
+    <h2>What colleagues say</h2>
+    <div class="quotes">
+      <blockquote>
+        <p>"George worked under my supervision from 2017 to 2019 at Serianu, where he demonstrated exceptional skills in client relations, shareholder management and cyber security consulting. He possessed exceptional reporting and forensics skills, making him a key resource in automating the daily review and analysis of SOC events and reports. I strongly recommend George to anyone in need of a seasoned, hands-on cyber security specialist."</p>
+        <footer><b>Kevin Kimani</b>, CEH, CISA, ACIArb. Group CISO; managed George directly.</footer>
+      </blockquote>
+      <blockquote>
+        <p>"George is a security professional with strong leadership qualities complementing his technical expertise. With a specialization in Digital Forensics and Incident Response, he demonstrates exceptional skills in this area. I wholeheartedly endorse George as an excellent team player and a valuable addition to any organization."</p>
+        <footer><b>David Njuguna</b>, Cybersecurity &amp; Information Security Engineer; worked with George on the same team.</footer>
+      </blockquote>
+    </div>
+    <p class="quotes-note">Both in full on <a href="https://linkedin.com/in/george-mukiu">LinkedIn</a>.</p>
   </section>
 
   <section>
