@@ -1,218 +1,273 @@
 <!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <title>About George Kiio | </title>
-    <meta name="viewport" content="width=device-width,minimum-scale=1">
-    <meta name="description" content="
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>George Kiio — SOC &amp; DFIR lead, Nairobi</title>
+<meta name="description" content="George Mukiu Kiio: Principal SOC Operations & DFIR Lead, penetration tester, speaker and founder of Niazime. Ten years reconstructing what happened and making sure it doesn't happen again.">
+<link rel="canonical" href="https://www.mukiux.com/about/">
+<meta property="og:title" content="George Kiio — SOC & DFIR lead, Nairobi">
+<meta property="og:description" content="Ten years in security operations, incident response and cloud security. Speaker, mentor, founder.">
+<meta property="og:url" content="https://www.mukiux.com/about/">
+<meta property="og:type" content="profile">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101828'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='30' font-weight='700' fill='%23FFD84D' text-anchor='middle'%3EGK%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #F3F5F8; --ink: #101828; --muted: #5C6B7A; --line: #D4DBE3;
+    --cobalt: #2140D6; --cobalt-ink: #16309F; --tag: #FFD84D; --tag-ink: #3A2E00;
+    --card: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #0F1620; --ink: #EDF1F5; --muted: #9AA8B6; --line: #253244; --cobalt: #7D93FF; --cobalt-ink: #AAB8FF; --card: #16202C; --tag-ink: #3A2E00; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--cobalt); text-underline-offset: 3px; }
+  a:hover { color: var(--cobalt-ink); }
+  :focus-visible { outline: 3px solid var(--tag); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", "IBM Plex Sans", sans-serif; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
+  /* nav */
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+  nav .home { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 20px; color: var(--ink); text-decoration: none; }
+  nav .home b { color: var(--cobalt); }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  nav ul a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  nav ul a:hover { color: var(--cobalt); }
 
-George Mukiu Kiio
-Cybersecurity Specialist with over 8 years of experience in SOC operations, threat analysis, and cloud security. Passionate about protecting organizations from cyber threats and building resilient security frameworks. Holds certifications including CEH, CHFI, CSX-F, AWS, and CCISO.
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 40px; align-items: center; padding: 48px 0 24px; }
+  .hero h1 { font-size: clamp(40px, 6.4vw, 76px); font-weight: 800; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 34em; margin: 22px 0 0; }
+  .portrait { position: relative; justify-self: end; width: min(100%, 300px); aspect-ratio: 1; }
+  .portrait img, .portrait .mono { width: 100%; height: 100%; border-radius: 28px; object-fit: cover; display: block; }
+  .portrait .mono { display: none; background: var(--ink); color: var(--tag); font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 96px; align-items: center; justify-content: center; }
+  .portrait.fallback img { display: none; } .portrait.fallback .mono { display: flex; }
+  .portrait .tagline { position: absolute; left: -14px; bottom: 22px; background: var(--tag); color: var(--tag-ink); font-weight: 600; font-size: 14px; padding: 8px 12px; border-radius: 8px; box-shadow: 0 6px 18px rgba(16,24,40,.15); transform: rotate(-3deg); }
 
-Key Skills
+  /* timeline: the one memorable thing */
+  .case { margin: 36px 0 0; padding: 28px 0 8px; border-top: 1px solid var(--line); }
+  .case h2 { font-size: 22px; font-weight: 700; }
+  .case p.help { color: var(--muted); margin: 6px 0 22px; font-size: 15px; }
+  .track { position: relative; height: 64px; margin: 0 8px; cursor: pointer; touch-action: none; }
+  .track .rail { position: absolute; left: 0; right: 0; top: 30px; height: 4px; background: var(--line); border-radius: 2px; }
+  .track .fill { position: absolute; left: 0; top: 30px; height: 4px; background: var(--cobalt); border-radius: 2px; width: 0; }
+  .track .year { position: absolute; top: 44px; font-size: 13px; color: var(--muted); transform: translateX(-50%); user-select: none; }
+  .track .dot { position: absolute; top: 24px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 3px solid var(--line); transform: translateX(-50%); transition: border-color .2s, background .2s, transform .2s; }
+  .track .dot.lit { border-color: var(--cobalt); background: var(--cobalt); }
+  .track .dot.now { transform: translateX(-50%) scale(1.35); background: var(--tag); border-color: var(--cobalt); }
+  .track .cursor { position: absolute; top: 12px; width: 2px; height: 40px; background: var(--ink); transform: translateX(-50%); pointer-events: none; }
+  .track .cursor::after { content: attr(data-year); position: absolute; top: -26px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 600; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
+  .event { min-height: 96px; margin-top: 18px; padding: 18px 22px; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--tag); border-radius: 12px; }
+  .event .when { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .event h3 { font-size: 22px; margin: 4px 0 6px; }
+  .event p { margin: 0; color: var(--muted); }
+  .event.enter { animation: slip .25s ease; }
+  @keyframes slip { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-Security Operations Center (SOC) management
-Incident response and vulnerability assessments
-Cloud security architecture and governance
-Mentoring and capacity building in cybersecurity
-Vulnerability Assessment and Penetration Testing
+  /* sections */
+  section { padding: 44px 0 0; }
+  section > h2 { font-size: 30px; margin-bottom: 18px; }
+  .work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0; overflow: hidden; }
+  details summary { list-style: none; cursor: pointer; padding: 18px 20px; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; font-weight: 500; color: var(--cobalt); font-size: 24px; line-height: 1; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details .body { padding: 0 20px 18px; color: var(--muted); }
+  details .body ul { margin: 0; padding-left: 18px; }
+  details .body li + li { margin-top: 6px; }
 
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags span { background: var(--tag); color: var(--tag-ink); font-weight: 600; padding: 8px 14px; border-radius: 8px; font-size: 15px; position: relative; }
+  .tags span::before { content: ""; position: absolute; left: 6px; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: rgba(58,46,0,.35); transform: translateY(-50%); }
+  .tags span { padding-left: 20px; }
+  .tags small { display: block; font-weight: 400; font-size: 12px; opacity: .8; }
 
-Education
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .two h2 { margin-bottom: 14px; }
+  .two p { margin: 0 0 10px; }
+  .two .note { color: var(--muted); }
+  .niazime { display: block; background: #154D37; color: #fff; text-decoration: none; padding: 22px; border-radius: 16px; margin-top: 8px; }
+  .niazime b { font-family: "Bricolage Grotesque", sans-serif; font-size: 24px; display: block; }
+  .niazime b i { font-style: normal; color: #F2B134; }
+  .niazime span { color: #CFE3D8; font-size: 15px; }
+  .niazime:hover { background: #1E6B4C; color: #fff; }
 
-Bachelor of Science in Mathematics (Applied Mathematics option), University of Nairobi, Kenya.
+  .contact { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .contact a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; text-decoration: none; color: var(--ink); font-weight: 600; }
+  .contact a small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; margin-top: 4px; overflow-wrap: anywhere; }
+  .contact a:hover { border-color: var(--cobalt); color: var(--cobalt); }
 
+  footer { margin: 56px 0 28px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
-Connect with Me
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 24px; }
+    .portrait { justify-self: start; width: 160px; order: -1; }
+    .portrait .mono { font-size: 56px; }
+    .portrait .tagline { left: auto; right: -10px; bottom: -10px; }
+    .work, .two { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr 1fr; }
+    .track .year:nth-child(odd) { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="home" href="/">mukiux<b>.</b>com</a>
+    <ul>
+      <li><a href="/posts/">Writing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
-GitHub
-LinkedIn
-WhatsApp
-Medium
-Email
-">
-    <meta name="generator" content="Hugo 0.147.6">
-
-    
-    
-    
-      <meta name="robots" content="index, follow">
-    
-
-    
-
-    
-<link rel="stylesheet" href="/ananke/css/main.min.8d048772ae72ab11245a0e296d1f2a36d3e3dd376c6c867394d6cc659c68fc37.css" >
-
-
-
-
-    
-
-
-    
-      
-
-    
-
-    
-
-    
-      <link rel="canonical" href="https://www.mukiux.com/about/">
-    <meta property="og:url" content="https://www.mukiux.com/about/">
-  <meta property="og:title" content="About George Kiio">
-  <meta property="og:description" content="George Mukiu Kiio Cybersecurity Specialist with over 8 years of experience in SOC operations, threat analysis, and cloud security. Passionate about protecting organizations from cyber threats and building resilient security frameworks. Holds certifications including CEH, CHFI, CSX-F, AWS, and CCISO.
-Key Skills Security Operations Center (SOC) management Incident response and vulnerability assessments Cloud security architecture and governance Mentoring and capacity building in cybersecurity Vulnerability Assessment and Penetration Testing Education Bachelor of Science in Mathematics (Applied Mathematics option), University of Nairobi, Kenya. Connect with Me GitHub LinkedIn WhatsApp Medium Email">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-
-  <meta itemprop="name" content="About George Kiio">
-  <meta itemprop="description" content="George Mukiu Kiio Cybersecurity Specialist with over 8 years of experience in SOC operations, threat analysis, and cloud security. Passionate about protecting organizations from cyber threats and building resilient security frameworks. Holds certifications including CEH, CHFI, CSX-F, AWS, and CCISO.
-Key Skills Security Operations Center (SOC) management Incident response and vulnerability assessments Cloud security architecture and governance Mentoring and capacity building in cybersecurity Vulnerability Assessment and Penetration Testing Education Bachelor of Science in Mathematics (Applied Mathematics option), University of Nairobi, Kenya. Connect with Me GitHub LinkedIn WhatsApp Medium Email">
-  <meta itemprop="wordCount" content="89">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="About George Kiio">
-  <meta name="twitter:description" content="George Mukiu Kiio Cybersecurity Specialist with over 8 years of experience in SOC operations, threat analysis, and cloud security. Passionate about protecting organizations from cyber threats and building resilient security frameworks. Holds certifications including CEH, CHFI, CSX-F, AWS, and CCISO.
-Key Skills Security Operations Center (SOC) management Incident response and vulnerability assessments Cloud security architecture and governance Mentoring and capacity building in cybersecurity Vulnerability Assessment and Penetration Testing Education Bachelor of Science in Mathematics (Applied Mathematics option), University of Nairobi, Kenya. Connect with Me GitHub LinkedIn WhatsApp Medium Email">
-
-      
-    
-
-    
-      
-    
-
-    
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      integrity="sha512-p6Rz4kzpL8V1U0eU9PAqYI9D6XQy7OTRXykPODz+OqfZqHGvl5eHavfPHdKfMwF6bFEEcZ+Kmc7VXwZP+YfX2g=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-
-    
-    <link rel="stylesheet" href="/css/custom.css">
-  </head><body class="ma0 avenir bg-near-white production">
-    
-   
-  
-
-  <header>
-    <div class="bg-black">
-      <nav class="pv3 ph3 ph4-ns" role="navigation">
-  <div class="flex-l center items-center justify-between">
-    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
-      
-        
-      
-    </a>
-    <div class="flex-l items-center">
-      
-
-      
-        <ul class="pl0 mr3">
-          
-          <li class="list f5 f4-ns fw4 dib pr3">
-            <a class="hover-white white-90 no-underline" href="/about/" title="About page">
-              About
-            </a>
-          </li>
-          
-        </ul>
-      
-      <div class="ananke-socials"></div>
-
+  <header class="hero">
+    <div>
+      <h1>I reconstruct what happened, then make sure it doesn't happen again.</h1>
+      <p class="lede">George Mukiu Kiio. Principal SOC Operations &amp; DFIR Lead in Nairobi, penetration tester, mentor, and founder of a lending app. Ten years in security operations, incident response and cloud security.</p>
     </div>
-  </div>
-</nav>
-
+    <div class="portrait" id="portrait">
+      <img src="/images/george.jpg" alt="George Kiio" onerror="document.getElementById('portrait').classList.add('fallback')">
+      <div class="mono" aria-hidden="true">GK</div>
+      <div class="tagline">Nairobi, Kenya</div>
     </div>
   </header>
 
+  <div class="case" aria-label="Career timeline">
+    <h2>The case file, 2016 to now</h2>
+    <p class="help">Drag along the timeline, or use the arrow keys.</p>
+    <div class="track" id="track" tabindex="0" role="slider" aria-valuemin="2016" aria-valuemax="2026" aria-valuenow="2026" aria-label="Year">
+      <div class="rail"></div><div class="fill" id="fill"></div>
+      <div class="cursor" id="cursor" data-year="2026"></div>
+    </div>
+    <div class="event" id="event"></div>
+  </div>
 
+  <section>
+    <h2>What I do</h2>
+    <div class="work">
+      <details open>
+        <summary>Run a SOC</summary>
+        <div class="body"><ul>
+          <li>24/7 monitoring, detection engineering and triage for banks and enterprises across East Africa</li>
+          <li>Playbooks, metrics and the people: hiring, shifts, training</li>
+          <li>Cloud security architecture and governance on AWS</li>
+        </ul></div>
+      </details>
+      <details>
+        <summary>Respond and investigate</summary>
+        <div class="body"><ul>
+          <li>Incident response from first alert to board report</li>
+          <li>Digital forensics: timelines, evidence handling, root cause</li>
+          <li>Threat analysis that feeds back into detection</li>
+        </ul></div>
+      </details>
+      <details>
+        <summary>Break things on purpose</summary>
+        <div class="body"><ul>
+          <li>Vulnerability assessment and penetration testing</li>
+          <li>Security assessments of remote-access and privileged-access systems</li>
+          <li>Findings written so the fix is obvious</li>
+        </ul></div>
+      </details>
+    </div>
+  </section>
 
+  <section>
+    <h2>Evidence</h2>
+    <div class="tags" aria-label="Certifications and education">
+      <span>CCISO <small>Certified Chief Information Security Officer</small></span>
+      <span>CEH <small>Certified Ethical Hacker</small></span>
+      <span>CHFI <small>Computer Hacking Forensic Investigator</small></span>
+      <span>CSX-F <small>ISACA Cybersecurity Fundamentals</small></span>
+      <span>AWS <small>Amazon Web Services certified</small></span>
+      <span>BSc Mathematics <small>Applied Mathematics, University of Nairobi</small></span>
+    </div>
+  </section>
 
-    <main class="pb7" role="main">
-      
-  
-  
-  <article class="flex-l mw8 center ph3 flex-wrap justify-between">
-    <header class="mt4 w-100">
-      <aside class="instapaper_ignoref b helvetica tracked ttu">
-          
-        
-      </aside><div id="sharing" class="mt3 ananke-socials"></div>
-<h1 class="f1 athelas mt3 mb1">About George Kiio</h1>
-      
-      
-      
-
-      
-      
-    </header>
-    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-two-thirds-l"><figure class="profile-image"><img src="https://finsapsuite.com/login/member/imgs/17331247618896KAP000683img_profile.jpg"
-    alt="George Kiio Profile Picture">
-</figure>
-
-<h1 id="george-mukiu-kiio">George Mukiu Kiio</h1>
-<p>Cybersecurity Specialist with over 8 years of experience in SOC operations, threat analysis, and cloud security. Passionate about protecting organizations from cyber threats and building resilient security frameworks. Holds certifications including CEH, CHFI, CSX-F, AWS, and CCISO.</p>
-<hr>
-<h2 id="key-skills">Key Skills</h2>
-<ul>
-<li>Security Operations Center (SOC) management</li>
-<li>Incident response and vulnerability assessments</li>
-<li>Cloud security architecture and governance</li>
-<li>Mentoring and capacity building in cybersecurity</li>
-<li>Vulnerability Assessment and Penetration Testing</li>
-</ul>
-<hr>
-<h2 id="education">Education</h2>
-<ul>
-<li><strong>Bachelor of Science in Mathematics (Applied Mathematics option)</strong>, University of Nairobi, Kenya.</li>
-</ul>
-<hr>
-<h2 id="connect-with-me">Connect with Me</h2>
-<ul>
-<li><a href="https://github.com/mukiux">GitHub</a></li>
-<li><a href="https://linkedin.com/in/george-mukiu">LinkedIn</a></li>
-<li><a href="https://wa.me/254738631213">WhatsApp</a></li>
-<li><a href="https://medium.com/@george-mukiu">Medium</a></li>
-<li><a href="mailto:infox@mukiux.com">Email</a></li>
-</ul>
-<ul class="pa0">
-  
-</ul>
-<div class="mt6 instapaper_ignoref">
-      
-      
+  <section>
+    <div class="two">
+      <div>
+        <h2>Speaking and writing</h2>
+        <p>Invited speaker at EC-Council's Hacker Halted 2026 in Atlanta.</p>
+        <p>Longer pieces on <a href="https://medium.com/@george-mukiu">Medium</a>; shorter ones under <a href="/posts/">Writing</a>.</p>
+        <p class="note">Happy to talk at meetups and universities in Kenya about SOC careers, incident response, and getting a first job in security.</p>
+      </div>
+      <div>
+        <h2>Building</h2>
+        <a class="niazime" href="https://niazime.com">
+          <b>Niazime<i>.</i></b>
+          <span>A Kenyan peer-to-peer lending app: borrow and lend straight to M-Pesa, every cost shown before you borrow. Founder.</span>
+        </a>
       </div>
     </div>
+  </section>
 
-    <aside class="w-30-l mt6-l">
+  <section id="contact">
+    <h2>Say hello</h2>
+    <div class="contact">
+      <a href="https://linkedin.com/in/george-mukiu">LinkedIn <small>george-mukiu</small></a>
+      <a href="https://github.com/mukiux">GitHub <small>mukiux</small></a>
+      <a href="https://medium.com/@george-mukiu">Medium <small>@george-mukiu</small></a>
+      <a href="https://wa.me/254738631213">WhatsApp <small>message me</small></a>
+      <a href="#" id="mail" data-u="infox" data-d="mukiux.com">Email <small>infox&lt;at&gt;mukiux.com</small></a>
+    </div>
+  </section>
 
-
-
-
-</aside>
-
-  </article>
-
-    </main>
-
-    
-      <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
-  <div class="flex justify-between">
-  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="https://www.mukiux.com/" >
-    &copy; 
-  </a>
-    <div><div class="ananke-socials"></div>
+  <footer>
+    <span>George Kiio · Nairobi</span>
+    <span>No cookies, no trackers, no scripts you didn't see coming.</span>
+  </footer>
 </div>
-  </div>
-</footer>
 
-    
-  </body>
+<script>
+  // ---- edit these ---------------------------------------------------------------------
+  const EVENTS = [
+    { year: 2016, title: "Joined Serianu", text: "Started in security operations at Serianu, the Nairobi cybersecurity consultancy, on 3 October 2016." },
+    { year: 2018, title: "Certified Ethical Hacker, CHFI", text: "Offence and forensics in the same year: breaking in, and proving what broke in." },
+    { year: 2020, title: "Cloud security", text: "AWS certified; cloud architecture and governance became part of the day job." },
+    { year: 2022, title: "CCISO", text: "Certified Chief Information Security Officer: the view from the board down." },
+    { year: 2024, title: "Principal SOC Operations & DFIR Lead", text: "Leading the SOC and the incident-response practice; client assessments across East Africa." },
+    { year: 2026, title: "Hacker Halted, Atlanta · Niazime", text: "Invited speaker at EC-Council's Hacker Halted 2026, and founder of Niazime, a peer-to-peer lending app for Kenya." },
+  ];
+  // ----------------------------------------------------------------------------------------
+  const Y0 = 2016, Y1 = 2026;
+  const track = document.getElementById("track"), fill = document.getElementById("fill"), cursor = document.getElementById("cursor"), card = document.getElementById("event");
+  const pct = y => (y - Y0) / (Y1 - Y0) * 100;
+  for (let y = Y0; y <= Y1; y++) { const s = document.createElement("span"); s.className = "year"; s.style.left = pct(y) + "%"; s.textContent = y; track.appendChild(s); }
+  const dots = EVENTS.map(e => { const d = document.createElement("div"); d.className = "dot"; d.style.left = pct(e.year) + "%"; d.title = e.title; track.appendChild(d); return d; });
+  let current = Y1, shown = null;
+  function show(y) {
+    y = Math.max(Y0, Math.min(Y1, y)); current = y;
+    fill.style.width = pct(y) + "%"; cursor.style.left = pct(y) + "%"; cursor.dataset.year = Math.round(y);
+    track.setAttribute("aria-valuenow", Math.round(y));
+    let ev = null; EVENTS.forEach((e, i) => { const lit = e.year <= y + 0.01; dots[i].classList.toggle("lit", lit); if (lit) ev = e; });
+    dots.forEach((d, i) => d.classList.toggle("now", EVENTS[i] === ev));
+    if (ev && ev !== shown) {
+      shown = ev;
+      card.innerHTML = `<div class="when">${ev.year}</div><h3>${ev.title}</h3><p>${ev.text}</p>`;
+      card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter");
+    } else if (!ev && shown) { shown = null; card.innerHTML = `<div class="when">Before 2016</div><h3>Mathematics, University of Nairobi</h3><p>Applied mathematics: the habit of showing your working.</p>`; }
+  }
+  function fromPointer(e) { const r = track.getBoundingClientRect(); const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left; show(Y0 + (Y1 - Y0) * Math.max(0, Math.min(1, x / r.width))); }
+  let drag = false;
+  track.addEventListener("pointerdown", e => { drag = true; track.setPointerCapture(e.pointerId); fromPointer(e); });
+  track.addEventListener("pointermove", e => { if (drag) fromPointer(e); });
+  track.addEventListener("pointerup", () => drag = false); track.addEventListener("pointercancel", () => drag = false);
+  track.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { show(Math.round(current) - 1); e.preventDefault(); } if (e.key === "ArrowRight") { show(Math.round(current) + 1); e.preventDefault(); } if (e.key === "Home") show(Y0); if (e.key === "End") show(Y1); });
+  // play the timeline once on load, unless the visitor prefers no motion
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) show(Y1);
+  else { show(Y0); let y = Y0; const t = setInterval(() => { y += 0.08; show(y); if (y >= Y1 || drag) { clearInterval(t); if (!drag) show(Y1); } }, 24); track.addEventListener("pointerdown", () => clearInterval(t), { once: true }); }
+  // email: built on click, never in the markup
+  document.getElementById("mail").addEventListener("click", function () { this.href = "mailto:" + this.dataset.u + "@" + this.dataset.d; });
+</script>
+</body>
 </html>
