@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Building a SOC playbook analysts actually follow | George Kiio</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="How to write SOC playbooks analysts can follow under pressure: one page, a clock on every severity, and steps written for whoever does the fixing.">
+    <meta name="generator" content="Hugo 0.147.6">
+
+    
+    
+    
+      <meta name="robots" content="index, follow">
+    
+
+    
+
+    
+<link rel="stylesheet" href="/ananke/css/main.min.8d048772ae72ab11245a0e296d1f2a36d3e3dd376c6c867394d6cc659c68fc37.css" >
+
+
+
+
+    
+
+
+    
+      
+
+    
+
+    
+    
+      <link href="/posts/index.xml" rel="alternate" type="application/rss+xml" title="" />
+      <link href="/posts/index.xml" rel="feed" type="application/rss+xml" title="" />
+    
+    
+
+    
+      <link rel="canonical" href="https://www.mukiux.com/posts/soc-playbooks/">
+    <meta property="og:url" content="https://www.mukiux.com/posts/soc-playbooks/">
+  <meta property="og:title" content="Building a SOC playbook analysts actually follow">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="website">
+
+  <meta itemprop="name" content="Building a SOC playbook analysts actually follow">
+  <meta itemprop="datePublished" content="2026-11-29T00:00:00+00:00">
+  <meta itemprop="dateModified" content="2026-11-29T00:00:00+00:00">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Building a SOC playbook analysts actually follow">
+
+      
+    
+
+    
+      
+    
+
+    
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-p6Rz4kzpL8V1U0eU9PAqYI9D6XQy7OTRXykPODz+OqfZqHGvl5eHavfPHdKfMwF6bFEEcZ+Kmc7VXwZP+YfX2g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    
+    <link rel="stylesheet" href="/css/custom.css">
+  <style>.post p,.post li{text-align:justify}.post .r{color:#c0392b}.post .g{color:#1e7d3c}.post h2{margin-top:1.8em}</style>
+<meta property="og:image" content="https://www.mukiux.com/images/playbook_cover.png">
+<meta name="twitter:image" content="https://www.mukiux.com/images/playbook_cover.png">
+</head><body class="ma0 avenir bg-near-white production">
+    
+      
+
+  <header>
+    <div class="pb3-m pb6-l bg-black">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+        <ul class="pl0 mr3">
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/about/" title="About page">
+              About
+            </a>
+          </li>
+          
+        </ul>
+      
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+      <div class="tc-l pv3 ph3 ph4-ns">
+        <h1 class="f2 f-subheadline-l fw2 light-silver mb0 lh-title">Building a SOC playbook analysts actually follow</h1>
+        
+      </div>
+    </div>
+  </header>
+
+
+    
+
+    <main class="pb7" role="main">
+      
+  <article class="pa3 pa4-ns nested-copy-line-height">
+    <section class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links mid-gray"></section>
+    <section class="post center measure-wide lh-copy mid-gray f4 ph3 pv4">
+<p class="f6 gray">29 November 2026</p>
+<img src="/images/playbook_cover.png" alt="SOC playbook cover: trigger, first three actions, escalation, evidence" style="width:100%;height:auto;border-radius:6px;margin:0 0 1.5em">
+<h2 id="the-playbook-nobody-opens">The playbook nobody opens</h2>
+<p>Every SOC I have walked into has playbooks. Most of them live in a shared folder, run to twenty pages, and were <strong><span class="r">last opened during an audit</strong></span>. When the alert fires at 3 a.m., the analyst does what the senior analyst did last time, or messages someone and waits.</p>
+<p>That is not a people problem. It is a design problem. <strong><span class="r">A playbook that cannot be used under pressure is documentation, not a playbook.</strong></span></p>
+<h2 id="the-one-page-rule">The one-page rule</h2>
+<p><strong><span class="g">If a playbook does not fit on one screen, the analyst on shift will not read it.</strong></span> Each one should answer four questions, in this order:</p>
+<ol type="1">
+<li><strong>Trigger:</strong> what fired, and how to tell a real hit from a known false positive.</li>
+<li><strong>First three actions:</strong> the containment steps that are safe to take without waking anyone up.</li>
+<li><strong>Escalation:</strong> who gets called, at what severity, and within how many minutes.</li>
+<li><strong>Evidence to keep:</strong> which logs, images and screenshots to preserve before anything is cleaned up.</li>
+</ol>
+<p>Everything else, the background, the threat intel, the deep-dive queries, goes in an appendix the analyst can open once the bleeding has stopped.</p>
+<h2 id="severity-anyone-on-shift-can-apply">Severity anyone on shift can apply</h2>
+<p>The most common failure I see is a severity model that needs a senior analyst to interpret it. <span class="r">If two analysts can look at the same alert and pick different severities, the model is too vague.</span></p>
+<p>Keep it to four levels, and <strong><span class="g">define each one by impact, not by alert type</strong></span>:</p>
+<ul>
+<li><strong>Critical:</strong> confirmed compromise of a privileged account, payment system or customer data, or active ransomware.</li>
+<li><strong>High:</strong> confirmed malicious activity on a single host or account, not yet spreading.</li>
+<li><strong>Medium:</strong> suspicious activity that needs investigation within the shift.</li>
+<li><strong>Low:</strong> policy violations and noise worth tracking, not chasing.</li>
+</ul>
+<p>Then tie each level to a clock: who is called, and how fast. <strong><span class="r">A severity with no response time attached is just a label.</strong></span></p>
+<h2 id="write-for-the-clients-it-team-not-just-your-analysts">Write for the client’s IT team, not just your analysts</h2>
+<p>In a managed SOC, the people who actually reset the password or isolate the server are often the client’s own IT team. If the playbook only makes sense to your analysts, <span class="r">the hand-off is where time is lost</span>.</p>
+<p><strong><span class="g">Write the containment steps in the client’s language.</strong></span> “Disable the account in Active Directory and revoke active sessions” is an instruction. “Contain the identity” is a hope.</p>
+<h2 id="keep-playbooks-alive">Keep playbooks alive</h2>
+<p>A playbook goes stale the moment the environment changes. Three habits keep them honest:</p>
+<ul>
+<li><strong>Test them in tabletop exercises.</strong> Walk a realistic scenario through the playbook with the people who would use it. <span class="g">Every step someone hesitates on is a step to rewrite.</span></li>
+<li><strong>Review after every real incident.</strong> If the analyst had to improvise, the playbook was wrong or missing a step.</li>
+<li><strong>Give each one an owner and a review date.</strong> <span class="r">An unowned playbook decays.</span></li>
+</ul>
+<h2 id="example-account-takeover-on-one-page">Example: account takeover, on one page</h2>
+<p><strong>Trigger:</strong> successful sign-in after a burst of failed attempts, or a sign-in from a new country followed by an MFA change. Rule out known VPN exit points and travel already reported to IT.</p>
+<p><strong>First three actions:</strong></p>
+<ol type="1">
+<li>Revoke the user’s active sessions and tokens.</li>
+<li>Reset the password and require MFA re-registration.</li>
+<li>Block the source IP or ASN at the identity provider if it is not a known service.</li>
+</ol>
+<p><strong>Escalation:</strong> High by default. Critical if the account is privileged, has access to payment systems, or mailbox rules were created. Call the client’s IT lead within 15 minutes for High, immediately for Critical.</p>
+<p><strong>Evidence to keep:</strong> sign-in logs for 7 days either side, MFA change history, mailbox rule changes, and any files accessed after the suspicious sign-in.</p>
+<h2 id="the-takeaway">The takeaway</h2>
+<p><strong><span class="g">The best playbook is the one an analyst can follow at 3 a.m. without calling anyone.</strong></span> Keep it to one page, tie severity to a clock, write for whoever does the fixing, and test it before an attacker does.</p>
+<p><em>George Kiio is a SOC and DFIR lead based in Nairobi.</em></p>
+</section></article>
+
+    </main>
+
+    
+      <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="https://www.mukiux.com/" >
+    &copy; 2027 George Kiio
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+
+    
+  </body>
+</html>
