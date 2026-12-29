@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Your ARTEX blocklist won’t save you: turning a watchlist into detections that fire | George Kiio</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="Why IOC blocklists fail against the ARTEX agentic attack framework, and how to build behavior- and tempo-based detections that fire.">
+    <meta name="generator" content="Hugo 0.147.6">
+
+    
+    
+    
+      <meta name="robots" content="index, follow">
+    
+
+    
+
+    
+<link rel="stylesheet" href="/ananke/css/main.min.8d048772ae72ab11245a0e296d1f2a36d3e3dd376c6c867394d6cc659c68fc37.css" >
+
+
+
+
+    
+
+
+    
+      
+
+    
+
+    
+    
+      <link href="/posts/index.xml" rel="alternate" type="application/rss+xml" title="" />
+      <link href="/posts/index.xml" rel="feed" type="application/rss+xml" title="" />
+    
+    
+
+    
+      <link rel="canonical" href="https://www.mukiux.com/posts/artex-detections/">
+    <meta property="og:url" content="https://www.mukiux.com/posts/artex-detections/">
+  <meta property="og:title" content="Your ARTEX blocklist won’t save you: turning a watchlist into detections that fire">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="website">
+
+  <meta itemprop="name" content="Your ARTEX blocklist won’t save you: turning a watchlist into detections that fire">
+  <meta itemprop="datePublished" content="2025-05-28T00:00:00+00:00">
+  <meta itemprop="dateModified" content="2025-05-28T00:00:00+00:00">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Your ARTEX blocklist won’t save you: turning a watchlist into detections that fire">
+
+      
+    
+
+    
+      
+    
+
+    
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-p6Rz4kzpL8V1U0eU9PAqYI9D6XQy7OTRXykPODz+OqfZqHGvl5eHavfPHdKfMwF6bFEEcZ+Kmc7VXwZP+YfX2g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    
+    <link rel="stylesheet" href="/css/custom.css">
+  <style>.post p,.post li{text-align:justify}.post .r{color:#c0392b}.post .g{color:#1e7d3c}.post h2{margin-top:1.8em}</style>
+</head><body class="ma0 avenir bg-near-white production">
+    
+      
+
+  <header>
+    <div class="pb3-m pb6-l bg-black">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+        <ul class="pl0 mr3">
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/about/" title="About page">
+              About
+            </a>
+          </li>
+          
+        </ul>
+      
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+      <div class="tc-l pv3 ph3 ph4-ns">
+        <h1 class="f2 f-subheadline-l fw2 light-silver mb0 lh-title">Your ARTEX blocklist won’t save you: turning a watchlist into detections that fire</h1>
+        
+      </div>
+    </div>
+  </header>
+
+
+    
+
+    <main class="pb7" role="main">
+      
+  <article class="pa3 pa4-ns nested-copy-line-height">
+    <section class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links mid-gray"></section>
+    <section class="post center measure-wide lh-copy mid-gray f4 ph3 pv4">
+<p class="f6 gray">29 December 2026</p>
+<h2 id="the-attack-that-doesnt-get-tired">The attack that doesn’t get tired</h2>
+<p>Most intrusions I have investigated had a rhythm. An operator tries something, it fails, they pause, they come back later. That pause is where a SOC catches up.</p>
+<p>ARTEX removes the pause. It is an open-source agentic offensive framework: AI agents that plan, chain and retry attack steps on their own. Its developer pulled the GitHub repository in October 2026, but forks and copies kept running, and by November the FBI had issued a FLASH advisory (<a href="https://www.ic3.gov/csa/2026/261113.pdf">FLASH-20261113-001</a>) warning that several threat actors were using it against financial, government, technology and healthcare targets. The FBI noted that <strong><span class="r">some intrusions went from first targeting to privileged access in under three hours</strong></span>.</p>
+<p>The public reporting is worth reading in full:</p>
+<ul>
+<li><a href="https://www.sophos.com/blog/backstage-at-an-artex-financial-campaign">Sophos CTU</a> found an exposed ARTEX server holding the operational data of a campaign against roughly 100 organizations, most of them financial.</li>
+<li><a href="https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/">SentinelOne</a> counts at least five actors using it, with campaigns costing a few hundred to about 1,500 US dollars in model time.</li>
+<li>CrowdStrike and Microsoft have each attributed separate ARTEX campaigns to China-linked groups.</li>
+</ul>
+<p>For banks, SACCOs and fintechs in our region, the lesson is simple: <strong><span class="r">the attacker is now cheap, fast and patient in a way no human team is</strong></span>.</p>
+<h2 id="why-the-ioc-list-is-the-weakest-part-of-your-defense">Why the IOC list is the weakest part of your defense</h2>
+<p>The FBI advisory ships IP addresses and infrastructure indicators, and every SOC I know loaded them into a watchlist within a day. With a SIEM’s built-in AI, the watchlist can be live within seconds of the first detection.</p>
+<p>But the same advisory warns that <span class="r">operators rotate proxy infrastructure to get around IP blocking</span>. An IOC match tells you an attacker was here last month. <span class="r">It rarely tells you who is here today.</span></p>
+<p><strong><span class="g">So treat the watchlist as the starting point, not the detection.</strong></span></p>
+<h2 id="three-layers-one-use-case-pack">Three layers, one use case pack</h2>
+<p>I’d build an ARTEX detection pack as three layers, each with its own confidence level and response.</p>
+<p><strong>1. Indicator layer (low confidence, high speed).</strong> Matches against the published IPs and domains in firewall, proxy, VPN and DNS logs. Useful for retro-hunting: search back over the campaign window to see whether you were touched before the advisory. <strong><span class="r">Expect hits: the campaigns were running for weeks before the FBI published</strong></span>.</p>
+<p><strong>2. Behavior layer (medium confidence).</strong> This is where ARTEX shows itself, because agents behave differently from people:</p>
+<ul>
+<li>Sign-in spraying at machine speed. Public reporting describes one campaign attempting sign-ins to more than 2,250 cloud tenants. Alert on failed-authentication bursts across many accounts from one source or ASN in a short window, not on a single failure.</li>
+<li>Fast Active Directory and cloud reconnaissance: account, group and permission enumeration in quick succession from one host or identity.</li>
+<li>Credential and key collection: access to cloud storage keys, credential files and token material.</li>
+<li>New web shells on internet-facing servers, and new or changed application credentials and permissions (persistence the FBI calls out).</li>
+</ul>
+<p><strong>3. Speed layer (high confidence).</strong> The signature of an agent is tempo. Correlate the stages above per identity and per host: reconnaissance, then credential access, then privilege change, inside a few hours. One stage alone is noise. <strong><span class="r">Three stages in one afternoon is an incident.</strong></span></p>
+<h2 id="find-the-hosts-the-agents-are-looking-for">Find the hosts the agents are looking for</h2>
+<p>One operator reportedly told its agents to <span class="r">look for Windows hosts without an EDR sensor</span>. <span class="g">That is a gift to defenders: it tells you exactly where to look first.</span></p>
+<p>Add a coverage check to the pack: an alert when an internet-facing or domain-joined Windows host stops reporting to EDR or was never enrolled. Every gap it finds is exactly the kind of machine an ARTEX agent would go looking for.</p>
+<h2 id="rules-people-can-act-on-at-3-am">Rules people can act on at 3 a.m.</h2>
+<p>Every rule in the pack should carry the same three things:</p>
+<ol type="1">
+<li>A plain description of what fired and why it matters.</li>
+<li>Remediation notes: the first three actions an analyst or the client’s IT team should take.</li>
+<li>A naming pattern that says which client and which campaign it belongs to, so nothing is ambiguous during escalation.</li>
+</ol>
+<p>An alert that needs a senior analyst to interpret it will be slow at the moment speed matters most.</p>
+<h2 id="what-to-tune">What to tune</h2>
+<p>A common trap is keyword matching. Dummy and test raw logs that contain strings like “artex” or “atxprobe” will fire naive string rules as if they were attacks. Add false-positive rules to suppress known benign sources, so the string matches stay useful without flooding the queue. A campaign name in a log line is a lead, not proof, so keyword rules belong in the low-confidence layer and should never page anyone on their own.</p>
+<h2 id="if-an-artex-rule-fires">If an ARTEX rule fires</h2>
+<ul>
+<li><strong><span class="g">Contain identity first:</strong></span> revoke sessions and tokens, reset affected credentials, remove standing privileged access.</li>
+<li><strong><span class="g">Preserve evidence before cleaning up:</strong></span> identity, API, web server and firewall logs for the window, plus any web shells found. The FBI advisory lists what investigators want preserved.</li>
+<li><strong><span class="g">Hunt sideways:</strong></span> an agent runs several paths at once, so one confirmed path means you look for the others.</li>
+</ul>
+<h2 id="the-takeaway">The takeaway</h2>
+<p>ARTEX does not use new magic. It uses old techniques at a speed and scale that break human-paced detection. Blocklists still matter, but <strong><span class="g">the detections that will catch the next variant are behavioral and tempo-based</strong></span>, written so the first responder knows what to do.</p>
+<p><em>George Kiio is a SOC and DFIR lead based in Nairobi.</em></p>
+</section></article>
+
+    </main>
+
+    
+      <footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="https://www.mukiux.com/" >
+    &copy; 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+
+    
+  </body>
+</html>
