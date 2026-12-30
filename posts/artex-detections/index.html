@@ -45,8 +45,8 @@
   <meta property="og:type" content="website">
 
   <meta itemprop="name" content="Your ARTEX blocklist won’t save you: turning a watchlist into detections that fire">
-  <meta itemprop="datePublished" content="2025-05-28T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2025-05-28T00:00:00+00:00">
+  <meta itemprop="datePublished" content="2026-12-29T00:00:00+00:00">
+  <meta itemprop="dateModified" content="2026-12-29T00:00:00+00:00">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Your ARTEX blocklist won’t save you: turning a watchlist into detections that fire">
 
@@ -120,10 +120,10 @@
     <section class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links mid-gray"></section>
     <section class="post center measure-wide lh-copy mid-gray f4 ph3 pv4">
 <p class="f6 gray">29 December 2026</p>
-<img src="/images/artex_cover.png" alt="ARTEX detection engineering cover: an attack path caught by detection" style="width:100%;height:auto;border-radius:6px;margin:0 0 1.5em">
+<img src="/images/artex_cover.png" alt="ARTEX blocklist to detections" style="width:100%;height:auto;border-radius:6px;margin:0 0 1.5em">
 <h2 id="the-attack-that-doesnt-get-tired">The attack that doesn’t get tired</h2>
 <p>Most intrusions I have investigated had a rhythm. An operator tries something, it fails, they pause, they come back later. That pause is where a SOC catches up.</p>
-<p>ARTEX removes the pause. It is an open-source agentic offensive framework: AI agents that plan, chain and retry attack steps on their own. Its developer pulled the GitHub repository in October 2026, but forks and copies kept running, and by November the FBI had issued a FLASH advisory (<a href="https://www.ic3.gov/csa/2026/261113.pdf">FLASH-20261113-001</a>) warning that several threat actors were using it against financial, government, technology and healthcare targets. The FBI noted that <strong><span class="r">some intrusions went from first targeting to privileged access in under three hours</strong></span>.</p>
+<p>ARTEX removes the pause. It is an open-source agentic offensive framework: AI agents that plan, chain and retry attack steps on their own. Its developer pulled the GitHub repository in October 2026, but forks and copies kept running, and by November the FBI had issued a FLASH advisory (<a href="https://www.ic3.gov/csa/2026/261113.pdf">FLASH-20261113-001</a>) warning that several threat actors were using it against financial services, government, technology, defense, semiconductor, energy, healthcare, manufacturing, telecommunications and legal targets. The FBI advisory, citing Microsoft, noted that <strong><span class="r">some intrusions went from first targeting to privileged access in under three hours</strong></span>.</p>
 <p>The public reporting is worth reading in full:</p>
 <ul>
 <li><a href="https://www.sophos.com/blog/backstage-at-an-artex-financial-campaign">Sophos CTU</a> found an exposed ARTEX server holding the operational data of a campaign against roughly 100 organizations, most of them financial.</li>
@@ -145,6 +145,7 @@
 <li>Credential and key collection: access to cloud storage keys, credential files and token material.</li>
 <li>New web shells on internet-facing servers, and new or changed application credentials and permissions (persistence the FBI calls out).</li>
 </ul>
+<p>Each of these maps to a MITRE ATT&amp;CK technique — T1110.003 (password spraying), T1087 and T1069 (account and permission discovery), T1552 and T1528 (credential and token access), T1505.003 (web shell), and T1098 (account manipulation) — so the pack can be written and reviewed against the framework.</p>
 <p><strong>3. Speed layer (high confidence).</strong> The signature of an agent is tempo. Correlate the stages above per identity and per host: reconnaissance, then credential access, then privilege change, inside a few hours. One stage alone is noise. <strong><span class="r">Three stages in one afternoon is an incident.</strong></span></p>
 <h2 id="find-the-hosts-the-agents-are-looking-for">Find the hosts the agents are looking for</h2>
 <p>One operator reportedly told its agents to <span class="r">look for Windows hosts without an EDR sensor</span>. <span class="g">That is a gift to defenders: it tells you exactly where to look first.</span></p>
@@ -165,6 +166,8 @@
 <li><strong><span class="g">Preserve evidence before cleaning up:</strong></span> identity, API, web server and firewall logs for the window, plus any web shells found. The FBI advisory lists what investigators want preserved.</li>
 <li><strong><span class="g">Hunt sideways:</strong></span> an agent runs several paths at once, so one confirmed path means you look for the others.</li>
 </ul>
+<h2 id="update--december-2026">Update — December 2026</h2>
+<p>The public picture has only grown since this went out. The FBI has updated its FLASH advisory. CrowdStrike reports that one China-linked actor it tracks as VAPOR PANDA has used ARTEX against roughly 290 organizations in almost 60 countries and territories — organizations targeted, not all confirmed breached. Microsoft, scanning internet-facing infrastructure between October and late December, identified 12,551 public hosts in 71 countries that may be tied to ARTEX and its variants — a measure of hosting, not of victims. The reported scale keeps climbing and the infrastructure keeps rotating, but the conclusion holds: behavioral and tempo-based detection is what catches the next variant.</p>
 <h2 id="the-takeaway">The takeaway</h2>
 <p>ARTEX does not use new magic. It uses old techniques at a speed and scale that break human-paced detection. Blocklists still matter, but <strong><span class="g">the detections that will catch the next variant are behavioral and tempo-based</strong></span>, written so the first responder knows what to do.</p>
 <p><em>George Kiio is a SOC and DFIR lead based in Nairobi.</em></p>
